@@ -31,7 +31,7 @@
 
 ## ローカルで遊ぶ
 
-WebGL対応ブラウザで index.html を開きます。ローカルサーバーを使う場合はこのディレクトリで以下を実行し、[localhost](http://localhost:8000/) を開いてください。
+ブラウザで index.html を開きます。WebGLが使えない場合は自動的に軽量描画に切り替わります。ローカルサーバーを使う場合はこのディレクトリで以下を実行し、[localhost](http://localhost:8000/) を開いてください。
 
 ```sh
 python3 -m http.server 8000
@@ -44,6 +44,7 @@ python3 -m http.server 8000
 - game.js — 試合進行、当たり判定、CPU、入力、画面表示
 - arena.js — 屋上のステージ、建物、空、ジャンプ台
 - actors.js — マジシャン、ハト、カードのモデルとアニメーション
+- software.js — WebGLが利用できない環境向けのCPU描画
 - audio.js — Web Audioによるオリジナル楽曲と効果音
 - assets/ — タイトルイラスト、手札、フォント、Three.js
 

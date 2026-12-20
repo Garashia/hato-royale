@@ -89,7 +89,7 @@ function start(){
     run();SFX.play('start');
   }catch(err){
     console.error(err);state='title';
-    $('error').textContent='WebGLが利用できません。ブラウザのハードウェアアクセラレーションを確認してください。';
+    $('error').textContent='ゲームの読み込みに失敗しました。ページを再読み込みしてください。';
     dialog('errorPanel');
   }
 }
@@ -114,7 +114,9 @@ function finish(){
 }
 function initScene(){
   scene=new T.Scene();camera=new T.PerspectiveCamera(76,1,.055,300);
-  renderer=new T.WebGLRenderer({canvas:view,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const config={antialias:true,alpha:false,powerPreference:'high-performance'};
+  const gl=view.getContext('webgl2',config)||view.getContext('webgl',config);
+  renderer=gl?new T.WebGLRenderer({canvas:view,context:gl,...config}):softwareRenderer(view,T);
   arena=buildArena(scene,T);
   const shadowGeo=new T.CircleGeometry(.76,18), shadowMat=new T.MeshBasicMaterial({color:0x101427,transparent:true,opacity:.3,depthWrite:false});
   for(let i=0;i<4;i++){

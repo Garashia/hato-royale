@@ -49,3 +49,9 @@ python3 -m http.server 8000
 - assets/ — タイトルイラスト、手札、フォント、Three.js
 
 同梱ライブラリとフォントのライセンスは [THIRD_PARTY.txt](THIRD_PARTY.txt) に記載しています。
+
+## 制作について / AI-generated project
+
+本プロジェクトは、Garashia の指示に基づき、ChatGPT（OpenAI）が生成・実装しました。
+
+This project was generated and developed by ChatGPT (OpenAI) following Garashia's directions.

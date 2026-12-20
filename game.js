@@ -13,7 +13,7 @@ let state='title', previous, elapsed=0,remaining=90, countdown, charge, pickups,
 let touch=matchMedia('(pointer: coarse)').matches, muted=false, yaw=0,pitch=0, sensitivity=1;
 const keys=new Set(), arrows={}, stick={x:0,y:0}, pointers=new Map(), slots={}, queue=[];
 let fireHeld=false,incoming=0;
-const players=[], birds=[], cards=[], effects=[], birdPool=[], cardPool=new Map();
+const players=[], birds=[], cards=[], embedded=[], effects=[], birdPool=[], cardPool=new Map();
 const rainbowColors=[0x00e9fa,0xff2954,0xffb000,0xb366ff];
 const colors=['#0ad8d3','#ff3458','#ac5cff','#ff8a1c'];
 const names=['YOU','ROSE','VIOLET','SUNNY'];
@@ -147,7 +147,8 @@ window.addEventListener('resize',resize);
 function reset(){
   for(const b of birds){scene.remove(b.mesh);birdPool.push(b.mesh)}
   for(const c of cards)recycle(c);
-  effects.length=queue.length=cards.length=birds.length=0;
+  for(const c of embedded)recycle(c);
+  embedded.length=effects.length=queue.length=cards.length=birds.length=0;
   const starts=[[0,17],[-3.3,11.6],[3,10.7],[-1,-7]];
   for(const p of players){
     const [x,z]=starts[p.i];
@@ -337,12 +338,39 @@ function launch(p,a,e,speed,color,target=null,power=false){
   if(!cardPool.has(key))cardPool.set(key,[]);
   const mesh=cardPool.get(key).pop()||Actors.card(color,suit);
   const dx=sin(a)*cos(e), dz=-cos(a)*cos(e), dy=sin(e);
-  // Spawn at the hand. Near the player the trail is shortened to avoid covering the lens.
-  const offset=p.i?0:.28;
+  // Start low on the throwing side, then meet the sight line tangentially.
+  // The offset is expressed in the aim frame, including when aiming straight up.
+  const side=power?.08:p.i?.2:.46,low=power?.05:p.i?0:.25;
+  const ox=cos(a)*side+sin(a)*dy*low,oy=-cos(e)*low,oz=sin(a)*side-cos(a)*dy*low;
+  const release=target?.07:.16,lead=p.i?.48:.72;
   const c={mesh,key,p,target,power,color:'#'+color.toString(16).padStart(6,'0'),age:0,
-    x:p.x+dx*.48+cos(a)*offset,z:p.z+dz*.48+sin(a)*offset,y:p.y+(p.i?1.38:1.45)+dy*.48,
-    vx:dx*speed-cos(a)*offset*3.2,vy:dy*speed+(p.i?0:.65),vz:dz*speed-sin(a)*offset*3.2};
+    bank:-.64+(suit-1.5)*.063,
+    x:p.x+dx*lead+ox,y:p.y+(p.i?1.38:1.62)+dy*lead+oy,z:p.z+dz*lead+oz,
+    vx:dx*speed-2*ox/release,vy:dy*speed-2*oy/release,vz:dz*speed-2*oz/release,
+    release,ax:2*ox/(release*release),ay:2*oy/(release*release),az:2*oz/(release*release)};
+  mesh.scale.setScalar(1);
   cards.push(c);scene.add(mesh);
+}
+function poseCard(c,stuck=false){
+  const m=c.mesh;
+  m.position.set(c.x,c.y,c.z);
+  const roll=c.bank-.18*max(0,1-c.age*5);
+  m.rotation.set(atan2(c.vy,hypot(c.vx,c.vz)),atan2(-c.vx,-c.vz),roll,'YXZ');
+  m.tick(c.age,stuck);
+}
+function lodge(c,x,y,z){
+  // Find the surface along this tick's path, even on high speed throws.
+  let lo=0,hi=1;
+  for(let i=0;i<7;i++){
+    const f=(lo+hi)/2;
+    if(y+(c.y-y)*f<=groundAt(x+(c.x-x)*f,z+(c.z-z)*f))hi=f;
+    else lo=f;
+  }
+  c.x=x+(c.x-x)*hi;c.y=y+(c.y-y)*hi;c.z=z+(c.z-z)*hi;
+  c.life=.86;
+  poseCard(c,true);
+  embedded.push(c);
+  if(embedded.length>32)recycle(embedded.shift());
 }
 function effect(x,y,z,color,count,type){
   if(effects.length>245)return;
@@ -368,15 +396,30 @@ function contact(c,o){
   }
 }
 function stepCards(dt){
+  for(let i=embedded.length-1;i>=0;i--){
+    const c=embedded[i];c.life-=dt;
+    if(c.life<=0){recycle(c);embedded.splice(i,1)}
+    else if(c.life<.14)c.mesh.scale.setScalar(c.life/.14);
+  }
   for(let i=cards.length-1;i>=0;i--){
-    const c=cards[i];c.age+=dt;
-    if(c.target&&c.age>.07){
+    const c=cards[i],x=c.x,y=c.y,z=c.z;
+    const h=clamp(c.release-c.age,0,dt);
+    c.age+=dt;
+    if(c.target&&h===0){
       const a=c.target.x-c.x,b=c.target.y+1.1-c.y,d=c.target.z-c.z;
       const f=33/max(.01,hypot(a,b,d)),turn=min(1,dt*9);
       c.vx+=(a*f-c.vx)*turn;c.vy+=(b*f-c.vy)*turn;c.vz+=(d*f-c.vz)*turn;
     }
-    c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;
-    let gone=c.age>2.25||hypot(c.x,c.z)>23.4||c.y>16||c.y<groundAt(c.x,c.z,.06)+.08;
+    // Integrate the short release arc exactly, then continue along the aim ray.
+    const f=h*(dt-.5*h);
+    c.x+=c.vx*dt+c.ax*f;c.y+=c.vy*dt+c.ay*f;c.z+=c.vz*dt+c.az*f;
+    c.vx+=c.ax*h;c.vy+=c.ay*h;c.vz+=c.az*h;
+    if(c.y<=groundAt(c.x,c.z)){
+      lodge(c,x,y,z);
+      effect(c.x,c.y,c.z,c.color,5,'spark');
+      cards.splice(i,1);continue;
+    }
+    let gone=c.age>2.25||hypot(c.x,c.z)>23.4||c.y>16;
     if(!gone){
       for(const o of players){
         if(o===c.p||c.y<o.y-.1||c.y>o.y+2.3||dist(c,o)>(o.i?.79:.59))continue;
@@ -508,15 +551,11 @@ function draw(dt){
     }else mesh.position.set(b.x,0,b.z);
     mesh.rotation.y=b.angle;mesh.tick(t,dt);
   }
-  for(const c of cards){
-    const m=c.mesh;
-    m.position.set(c.x,c.y,c.z);
-    m.rotation.set(atan2(c.vy,hypot(c.vx,c.vz)),atan2(-c.vx,-c.vz),0,'YXZ');
-    m.scale.z=min(1,c.age*9);m.tick(t,dt);
-  }
+  for(const c of cards)poseCard(c);
   renderer.render(scene,camera);
-  const swing=sin(min(1,recoil)*PI);
-  $('hand').style.transform='translate('+(-swing*29+walk*1.7+2*cos(t*3)*speed)+'%,'+(swing*17+sin(t*2)*1.4+walk*2.6+boost*16+p.vy*.55)+'%) rotate('+(-swing*22+2*sin(t*2))+'deg)';
+  const r=min(1,recoil),swing=sin((1-r*r)*PI);
+  const x=-swing*6+walk*1.7+2*cos(t*3)*speed,y=swing*8+sin(t*2)*1.4+walk*2.6+boost*16+p.vy*.55;
+  $('hand').style.transform='translate('+x+'%,'+y+'%) rotate('+(swing*5+2*sin(t*2))+'deg) rotateX('+(swing*50)+'deg)';
   drawOverlay(t,boost);drawSkills();
   $('banner').style.opacity=clamp(bannerLife*5,0,1);
   $('toast').style.opacity=clamp(toastLife*4,0,1);

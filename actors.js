@@ -390,38 +390,46 @@
     return new T.MeshBasicMaterial({map,alphaTest:.45});
   }
 
-  // The two faces have separate UVs so an incoming ace is also readable.
+  // A thin, rounded stock edge keeps a spinning ace visible even edge-on.
+  const halfDepth=.008;
   const plane=new T.BufferGeometry();
   plane.setAttribute('position',new T.Float32BufferAttribute([
-    -.22,-.32,0, .22,-.32,0, .22,.32,0, -.22,.32,0,
-    -.22,-.32,0, .22,-.32,0, .22,.32,0, -.22,.32,0],3));
+    -.22,-.32,halfDepth, .22,-.32,halfDepth, .22,.32,halfDepth, -.22,.32,halfDepth,
+    -.22,-.32,-halfDepth, .22,-.32,-halfDepth, .22,.32,-halfDepth, -.22,.32,-halfDepth],3));
   plane.setAttribute('uv',new T.Float32BufferAttribute([
     0,0, 1,0, 1,1, 0,1, 1,0, 0,0, 0,1, 1,1],2));
   plane.setIndex([0,1,2,0,2,3,4,6,5,4,7,6]);
+  const edge=(()=>{
+    const rim=new Paint(),points=[];
+    for(let k=0;k<4;k++){
+      const x=(k===0||k===3)? .184:-.184, y=k<2?.284:-.284;
+      for(let j=0;j<=3;j++){
+        const a=(k+j/3)*PI/2;
+        points.push([x+.036*cos(a),y+.036*sin(a)]);
+      }
+    }
+    points.forEach((u,i)=>{
+      const w=points[(i+1)%points.length];
+      rim.quad(i%4===3?lightGold:gold,[...u,-halfDepth],[...w,-halfDepth],[...w,halfDepth],[...u,halfDepth],false);
+    });
+    return rim.finish();
+  })();
+  // Streamers follow the line of flight, independent of the card's spin.
   function makeTrail(color) {
-    const p=[], c=[], indices=[];
-    const tint=new T.Color(color);
-    function ray(angle,r,width,length,opacity,shade) {
+    const p=[], c=[], indices=[], tint=new T.Color(color);
+    function streak(x,y,w,h,start,end,shade,opacity) {
       const j=p.length/3;
-      const x=cos(angle),y=sin(angle);
-      p.push(x*(r-width),y*(r-width),.01, x*(r+width),y*(r+width),.01, x*r,y*r,length);
+      p.push(x-w,y-h,start, x+w,y+h,start, x*.56,y*.4,end);
       c.push(shade.r,shade.g,shade.b,opacity,shade.r,shade.g,shade.b,opacity,shade.r,shade.g,shade.b,0);
       indices.push(j,j+1,j+2);
     }
-    for (let i=0; i<4; i++) {
-      const a=(i+.5)*PI/2;
-      ray(a,0,.31,1.55,.55,tint);
-      ray(a,.207,.049,i%2?1.75:1.29,.95,tint);
-      ray(a,.207,.016,i%2?1.66:1.19,.94,new T.Color(white));
-    }
-    // A bright rim frames the card from either end of the trajectory.
-    for (let i=0; i<24; i++) {
-      const j=p.length/3, a=i*TAU/24, b=(i+1)*TAU/24;
-      for (const angle of [a,b]) for (const radius of [1,1.74]) {
-        p.push(cos(angle)*.235*radius,sin(angle)*.344*radius,.001);
-        c.push(tint.r,tint.g,tint.b,radius===1?.91:0);
-      }
-      indices.push(j,j+1,j+2,j+2,j+1,j+3);
+    streak(0,0,.31,0,.08,1.84,tint,.34);
+    streak(0,0,0,.05,.09,1.68,tint,.55);
+    for(const side of [-1,1]){
+      const x=side*.235,length=side<0?2.05:1.53;
+      streak(x,0,.07,.022,.06,length,tint,.92);
+      streak(x,0,.019,.009,.06,length*.88,new T.Color(white),.95);
+      streak(side*.31,0,.017,.005,.17,length*.71,tint,.75);
     }
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(p,3));
@@ -437,11 +445,15 @@
     if (!decks.has(suit)) decks.set(suit,faceMaterial(suit));
     if (!sparks.has(color)) sparks.set(color,makeTrail(color));
     const root=group(), paperFace=attach(root,plane,0,0,0,decks.get(suit));
-    const trail=attach(root,sparks.get(color),0,0,0,shine), phase=Math.random()*TAU;
-    root.tick=(t)=>{
-      const a=phase+14*t;
-      paperFace.rotation.set(.155*sin(a),.18*cos(a),a);
-      trail.rotation.z=a;
+    attach(paperFace,edge);
+    const trail=attach(root,sparks.get(color),0,0,0,shine);
+    // Local -Z is travel. Spin inside the paper plane, leaving only a narrow
+    // sliver of the face visible from the thrower's and receiver's viewpoints.
+    root.tick=(age,stuck=false)=>{
+      const spin=suit*1.37+.46+age*31;
+      paperFace.rotation.set(-PI/2-.155-.033*sin(spin),0,spin,'XYZ');
+      trail.visible=!stuck;
+      trail.scale.z=Math.min(1,age*10);
     };
     root.tick(0);
     return root;

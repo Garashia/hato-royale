@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 400" width="520" height="400">
+  <defs>
+    <linearGradient id="paper" x1=".12" y1="0" x2=".82" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset=".5" stop-color="#fff8dd" />
+      <stop offset="1" stop-color="#ffdd9c" />
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1=".3" x2=".8" y2=".9">
+      <stop stop-color="#162548"/>
+      <stop offset=".58" stop-color="#070d23" />
+      <stop offset="1" stop-color="#221b3b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2=".8" y1=".1" y2=".7">
+      <stop stop-color="#fff5be"/>
+      <stop offset=".25" stop-color="#ffbb34"/>
+      <stop offset=".33" stop-color="#ffef97"/>
+      <stop offset=".46" stop-color="#fff4b3"/>
+      <stop offset=".48" stop-color="#fbaf32"/>
+      <stop offset=".7" stop-color="#bb5d1f"/>
+      <stop offset="1" stop-color="#ffd660"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1=".3" x2=".75" y1="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fffaf1"/>
+      <stop offset="1" stop-color="#ffe4c4"/>
+    </linearGradient>
+    <pattern id="dot" x="0" y="0" width="3.7" height="3.7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <circle cx="1.86" cy="1.86" r=".77" fill="#292543"/>
+    </pattern>
+    <path id="diamond" d="M0 -12L9 0 0 12 -9 0Z"/>
+    <path id="spade" d="M0 -12C-2 -8 -11 -3 -11 2A6 6 0 0 0 -1 6Q-1 10 -5 12H5Q1 10 1 6A6 6 0 0 0 11 2C11 -3 2 -8 0 -12Z"/>
+    <path id="club" d="M-3 -2A5.6 5.6 0 1 1 3 -2A5.9 5.9 0 1 1 1 5Q1 10 5 12H-5Q-1 10 -1 5A5.9 5.9 0 1 1 -3 -2Z"/>
+    <path id="heart" d="M0 11C-4 5 -11 2 -11 -5C-11 -12 -3 -13 0 -7C3 -13 11 -12 11 -5C11 2 4 5 0 11Z"/>
+    <path id="a" fill-rule="evenodd" d="M-10 13V11L-8.7 10.4 -2.2 -12H2.6L9 10.4 10.3 11V13H0.9V11L3.5 10.4 2.3 6H-4.2L-5.2 10.4 -2.7 11V13ZM-3.4 3H1.5L-1 -6Z"/>
+    <g id="corner" fill="none" stroke="#d99a48" stroke-width="1.5">
+      <path d="M-69 -53V-7L-62 0H46M-40 0V-4H-54L-65 -15V-29H-69M-69 -39L-55 -25 -55 -13 -43 -13 -30 0M-50 -19L-60 -19 -60 -9 -50 -9Z"/>
+      <path d="M-46 -2L-43 -5 -40 -2M-67 -35L-63 -31 -67 -27" />
+    </g>
+    <g id="base">
+      <rect x="-77" y="-218" rx="9" width="154" height="226" fill="url(#paper)" stroke="#090f21" stroke-width="4.4"/>
+      <path d="M-72 -52V-204Q-72 -214 -64 -214H63L-52 -204Z" fill="white" />
+      <path d="M-74 -167L73 -203V-178L-74 -91Z" fill="white" opacity=".46"/>
+      <use xlink:href="#corner"/>
+      <use xlink:href="#corner" transform="translate(0 -210) rotate(180)"/>
+      <path d="M-69 -49V-147M69 -61V-164" fill="none" stroke="#ce8931" stroke-width="1.35"/>
+      <use xlink:href="#a" transform="translate(-56 -195) scale(1.15)"/>
+      <use xlink:href="#a" transform="translate(56 -15) rotate(180) scale(1.15)"/>
+    </g>
+    <path id="cast" d="M-75 7V-29L-12 -218H64Q75 -218 75 -206V-4Q75 6 65 6Z" fill="#483966" opacity=".28"/>
+    <g id="star">
+      <path d="M0 -26C3 -5 4 -4 21 -1C4 2 3 4 0 26C-3 4 -4 2 -21 -1C-4 -4 -3 -5 0 -26Z" fill="#fffbe3" stroke="#ffac11" stroke-width="1.8"/>
+      <path d="M0 -33L1 0 0 33 -1 0ZM-27 -1L0 -2 27 -1 0 0Z" fill="white"/>
+    </g>
+  </defs>
+  <!-- The curled fingers and heel of the palm extend behind the fan. -->
+  <g stroke="#0a1124" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cloth)" stroke-width="5" d="M200 249L291 146C302 140 343 138 359 145Q366 148 369 161Q389 164 392 183C413 191 410 206 412 218C429 229 424 258 433 275L455 297L353 420L299 377C276 367 246 353 225 336L191 306Z"/>
+    <path fill="#a9a5bd" stroke="none" d="M313 147L357 155Q380 184 390 208Q349 198 316 241L400 280L416 306L348 409L299 374C272 365 210 330 207 313Z"/>
+    <path fill="#fff9ea" stroke="none" d="M364 162C365 175 373 183 384 188L370 187L354 169Z"/>
+    <path fill="none" stroke-width="2.7" d="M369 161Q365 156 348 157M392 183Q377 174 358 178M412 218Q402 206 382 203"/>
+    <path fill="#28243f" stroke="none" d="M364 159Q350 157 343 167L350 158ZM404 211Q377 197 370 205L384 185Q382 198 404 211ZM402 223Q390 214 383 217Q398 216 409 237Z"/>
+    <path stroke="none" fill="#686283" d="M225 265L352 234L349 287Q310 331 247 321L266 335Q233 328 218 313Z"/>
+    <path stroke="none" fill="#2f294b" d="M225 265L322 240L334 315L288 296L303 306L248 286L218 312Z"/>
+    <path stroke="none" fill="url(#dot)" opacity=".55" d="M250 278L312 291L329 325L282 324L247 309Z"/>
+    <path stroke="none" fill="#302a48" d="M301 300Q291 320 249 317Q277 321 289 317L274 325Q303 316 301 300ZM317 311Q312 322 279 331Q311 326 317 311ZM283 347Q296 357 310 354Q303 357 304 359Q293 356 283 347Z"/>
+    <path stroke="none" fill="#e1dfe6" d="M267 334L291 338L282 340L298 347Q281 343 267 334Z"/>
+    <path fill="none" stroke-width="1.6" d="M255 337L268 341M242 332L258 339M239 333L247 338"/>
+  </g>
+  <!-- The four aces. -->
+  <g transform="translate(237 260)">
+    <g transform="rotate(-48)" fill="#df1931">
+      <use xlink:href="#base"/>
+      <use xlink:href="#diamond" transform="translate(-56 -164) scale(1.12)"/>
+      <use xlink:href="#diamond" transform="translate(56 -46)"/>
+      <use xlink:href="#diamond" transform="translate(0 -105) scale(4.2)"/>
+      <use xlink:href="#cast"/>
+    </g>
+    <g transform="rotate(-27)" fill="#0a1428">
+      <use xlink:href="#base"/>
+      <use xlink:href="#club" transform="translate(-56 -164)"/>
+      <use xlink:href="#club" transform="translate(56 -46)"/>
+      <use xlink:href="#club" transform="translate(0 -105) scale(4)"/>
+      <use xlink:href="#cast"/>
+    </g>
+    <g transform="rotate(-6)" fill="#df1931">
+      <use xlink:href="#base"/>
+      <use xlink:href="#heart" transform="translate(-56 -164)"/>
+      <use xlink:href="#heart" transform="translate(56 -46)"/>
+      <use xlink:href="#heart" transform="translate(0 -105) scale(4)"/>
+      <use xlink:href="#cast"/>
+    </g>
+    <g transform="rotate(15)" fill="#091227">
+      <use xlink:href="#base"/>
+      <use xlink:href="#spade" transform="translate(-56 -164)"/>
+      <use xlink:href="#spade" transform="translate(56 -46) rotate(180)"/>
+      <g transform="translate(0 -107)">
+        <path d="M0 -76L59 0 0 76 -59 0ZM0 -68L54 0 0 68 -54 0Z" fill="none" stroke="#e2ac53" stroke-width="1.3"/>
+        <circle r="49" fill="none" stroke="#d79e42" stroke-width="1" stroke-dasharray="1.1 3.1"/>
+        <use xlink:href="#diamond" fill="url(#gold)" transform="translate(0 -73) scale(.68 1.2)"/>
+        <use xlink:href="#diamond" fill="url(#gold)" transform="translate(-56 0) scale(.65) rotate(90)"/>
+        <use xlink:href="#diamond" fill="url(#gold)" transform="translate(56 0) scale(.65) rotate(90)"/>
+        <path fill="url(#ink)" d="M0 -53C-7 -37 -45 -15 -45 8C-45 32 -19 41 -4 23C-4 34 -11 41 -18 47H18C11 41 4 34 4 23C19 41 45 32 45 8C45 -15 7 -37 0 -53Z"/>
+        <path fill="none" stroke="#dfa230" stroke-width="1.2" d="M0 -44Q-4 -37 -14 -28C-27 -16 -40 -5 -40 9C-40 29 -19 32 -10 23M0 -44Q4 -37 14 -28C27 -16 40 -5 40 9C40 29 19 32 10 23"/>
+        <path fill="url(#gold)" d="M-24 2Q-4 0 0 -27Q4 0 24 2Q4 4 0 29Q-4 4 -24 2Z"/>
+        <path fill="white" d="M-12 2L0 -1 1 -15 3 0 14 2 2 3 0 10 -2 3Z" />
+      </g>
+      <path d="M-47 -29Q-60 -13 -39 6H68Q75 4 75 -5V-51L5 -41Z" fill="#613d57" opacity=".42"/>
+      <path d="M0 -214L-74 -132V-102L17 -214ZM40 -214L-74 -91V-79L51 -214Z" fill="white" opacity=".15"/>
+    </g>
+  </g>
+  <!-- White kid glove. -->
+  <g stroke="#0c1022" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cloth)" stroke-width="5" d="M383 204C375 205 366 216 357 221C341 230 334 226 318 223Q295 219 274 209C253 198 229 194 215 198C208 199 202 205 202 215C202 237 224 255 243 260Q257 266 272 267C285 270 296 285 309 296Q323 311 327 331Q326 350 350 368L435 293Q428 270 425 252Q422 212 399 209"/>
+    <path stroke="none" fill="#b9b5c9" d="M204 210C205 236 246 242 267 246C278 250 280 245 284 248C293 253 296 266 310 269Q324 272 338 270L328 272C348 282 383 283 409 272C387 282 384 295 383 305L398 307L364 342L351 360C329 351 330 337 328 325C323 292 295 291 280 272L271 266Q212 255 204 226Z"/>
+    <path stroke="none" fill="#837f9e" d="M226 249Q238 254 263 254L252 250C278 254 290 258 297 269Q309 284 321 281L315 285Q325 297 354 299Q339 318 352 347C335 327 346 321 325 306L287 277L272 266Q243 263 226 249Z"/>
+    <path stroke="none" fill="url(#dot)" opacity=".6" d="M233 250L277 256L324 284L360 288L361 340L335 340L307 298L273 267Z"/>
+    <path stroke="none" fill="#fff" d="M208 212C213 200 222 199 240 204L231 206Q254 206 272 224Q267 220 257 220L270 225L233 219L239 223Q224 215 208 212ZM302 226L324 236L347 233L341 238Q354 236 364 229Q357 246 330 247Z"/>
+    <path stroke="none" fill="#1c192d" d="M288 220Q270 233 274 252Q264 233 288 220ZM282 254Q275 241 287 235Q277 244 282 254ZM282 268C306 290 333 289 347 315L341 311Q326 298 319 318Q318 300 309 295ZM327 254Q342 250 369 239Q364 246 351 250Q372 248 382 244Q363 254 344 253Q335 259 322 257Z"/>
+    <path fill="none" stroke-width="1.45" d="M223 205Q241 206 244 222M267 226L264 231M262 231L260 234M296 264L298 266M296 269L305 275M311 278L317 281M330 288L340 292M325 295Q334 297 337 299M380 225L374 230"/>
+    <path stroke="none" fill="#d6cad0" d="M396 218L411 227L421 251L409 237L412 246Z"/>
+    <path fill="#eee5e3" stroke-width="4.5" d="M316 338L359 322L351 332L397 304L385 315L419 275L443 290L380 380L335 362Z"/>
+    <path stroke="none" fill="#88809e" d="M323 340L353 352L377 331L371 343L418 298L412 312L364 370L334 356Z"/>
+    <path stroke-width="4.5" fill="url(#cloth)" d="M318 374Q305 355 317 345Q334 347 367 323Q397 306 411 277Q420 266 429 274L456 296L354 395Z"/>
+    <path stroke="none" fill="#a9a3ba" d="M316 352Q356 361 396 311L414 279L415 299L363 381L320 367Z"/>
+    <path fill="none" stroke-width="1.6" d="M317 352C353 350 378 327 388 318Q406 302 416 280"/>
+    <path stroke-width="5" fill="#d71331" d="M310 373L319 358C360 354 401 328 428 277L449 287L434 323L332 396Z"/>
+    <path stroke="none" fill="#760c25" d="M317 378L323 366Q357 360 393 336L370 362Z"/>
+    <path stroke="none" fill="#ff9962" d="M403 318L430 280L442 288L434 288Z"/>
+  </g>
+  <!-- Satin lapel and the gold braid. -->
+  <g stroke="#080f23" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="url(#ink)" stroke-width="5.5" d="M356 413Q334 404 311 381L315 370Q409 350 444 279Q453 280 456 290Q484 319 539 330L562 437Z"/>
+    <path fill="#31476b" stroke="none" d="M441 294Q480 320 534 328L530 357Q483 335 458 329L489 350L433 329L408 361L412 339Z"/>
+    <path stroke="none" fill="#546c92" d="M451 292Q474 319 524 326L533 336Q483 325 451 292Z"/>
+    <path fill="#020617" stroke="none" d="M366 385L460 354L433 371L477 369L403 395L422 400L357 415Z"/>
+    <path stroke-width="3" fill="url(#gold)" d="M313 372Q404 353 444 278L454 288Q404 367 323 387Z"/>
+    <path stroke="none" fill="#fff9ce" d="M380 349Q407 334 443 282L447 286Q423 324 380 349Z"/>
+    <path stroke-width="1.25" fill="url(#gold)" d="M336 393C400 376 445 322 458 296L464 300Q424 369 340 398Z"/>
+    <g transform="translate(460 365) rotate(-24)">
+      <path fill="url(#gold)" stroke-width="3.5" d="M0 -31L24 0L0 31L-24 0Z"/>
+      <path fill="#ff2e40" stroke-width="2.5" d="M0 -19L14 0L0 19L-14 0Z"/>
+      <path fill="#800d2d" stroke="none" d="M0 17L12 0L0 4L-11 0Z"/>
+      <path fill="#fff6dd" stroke="none" d="M0 -16L-11 0L-3 -2Z"/>
+    </g>
+  </g>
+  <use xlink:href="#star" transform="translate(52 121) scale(.78)"/>
+  <use xlink:href="#star" transform="translate(373 69) scale(1.2)"/>
+  <use xlink:href="#star" transform="translate(398 91) scale(.47)"/>
+  <use xlink:href="#star" transform="translate(162 275) scale(.85)"/>
+  <use xlink:href="#star" transform="translate(399 343) scale(.6)"/>
+</svg>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0ecbd0">
+<title>HATO ROYALE ｜ ハト・ロワイヤル</title>
+<meta name="description" content="マジシャン4人、ハト争奪の90秒！ トランプを投げ合う3DアリーナFPS。">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="bird" viewBox="0 0 56 48"><path d="M43 12Q31 0 17 3L23 13 5 9Q7 20 18 25L1 28 12 39 22 35Q41 42 47 24L50 17 55 15 50 12Q48 5 41 8Z" fill="currentColor"/><path d="M27 16Q20 20 10 15M15 22Q26 29 32 23" fill="none" stroke="#172039" stroke-width="2.6"/><circle cx="46" cy="12" r="1.8" fill="#172039"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 11H9L17 4V28L9 21H3Z" fill="currentColor" stroke="none"/><path d="M21 10Q27 16 21 22M25 5Q35 16 25 27"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M3 11H9L17 4V28L9 21H3Z" fill="currentColor" stroke="none"/><path d="m21 12 8 8m0-8-8 8"/></symbol>
+<symbol id="full" viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20"/></symbol>
+<symbol id="exitFull" viewBox="0 0 32 32"><path d="M12 5V12H5M27 12H20V5M20 27V20H27M5 20H12V27"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M16 8Q11 4 3 6V25Q11 23 16 27Q21 23 29 25V6Q21 4 16 8V27"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M10 5V27M22 5V27" stroke-width="7" stroke-linecap="butt"/></symbol>
+<symbol id="arrows" viewBox="0 0 38 32"><path d="M1 3H11L20 16 11 29H1L10 16ZM16 3H26L35 16 26 29H16L25 16Z" stroke-width="3" paint-order="stroke" stroke="#12172b" fill="#ffe447"/></symbol>
+<symbol id="star" viewBox="0 0 52 60"><path fill="#fff6b3" stroke="#ffac13" stroke-width="2" d="M26 0Q30 29 52 30Q30 33 26 60Q22 33 0 30Q22 27 26 0Z"/></symbol>
+</defs>
+</svg>
+<main id="app">
+<div id="stage"><canvas id="view"></canvas><canvas id="fx"></canvas><div id="hand"><img src="assets/hand.svg" draggable="false" alt=""></div></div>
+<section id="home" aria-label="タイトル">
+<div id="art"></div>
+<div id="shine" aria-hidden="true"></div>
+<div class="record"><svg><use href="#bird"/></svg><span>BEST</span><b id="best">0</b><i>羽</i></div>
+<div id="menu">
+<h1 aria-label="HATO ROYALE ハト・ロワイヤル">
+<svg id="logo" viewBox="0 0 660 405" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cream" x1="0" x2="0" y1="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#fff9e4"/><stop offset="1" stop-color="#ffdfae"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff7aa"/><stop offset=".22" stop-color="#ffe654"/><stop offset=".6" stop-color="#ffcf25"/><stop offset="1" stop-color="#ff9626"/></linearGradient>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle r="1.6" cx="3.5" cy="3.5" fill="#c13522"/></pattern>
+<g id="type" fill-rule="evenodd">
+<path id="hato" d="M82 37L145 32L141 99 182 96 184 29 246 26 234 196 174 198 178 139 137 143 130 204 66 213Z
+M241 196 291 27 371 27 396 197 337 197 335 165 302 165 294 197Z M312 126 334 126 330 69Z
+M375 27 510 33 504 78 466 76 454 202 396 199 408 74 374 73Z
+M559 32Q636 33 627 121Q618 222 544 211Q472 205 479 124Q485 27 559 32Z
+M556 78C548 92 518 110 517 132C516 151 539 158 550 141L540 165L563 166L557 141C565 159 589 154 590 134C592 115 567 93 556 78Z"/>
+<path id="royale" d="M62 214L128 209Q178 206 170 252Q167 276 145 284L166 335 115 340 101 291 95 291 88 345 39 354Z M109 242 105 265Q125 266 126 251Q127 239 109 242Z
+M233 201Q294 200 283 266Q276 334 217 334Q161 334 169 270Q175 205 233 201Z M229 235Q219 235 215 266Q210 300 220 300Q230 300 234 267Q240 235 229 235Z
+M274 204L324 204 332 249 357 204 401 205 345 288 339 332 291 331 298 286Z
+M345 332L406 205 463 206 469 336 421 333 422 312 398 312 391 332Z M409 283 425 283 426 242Z
+M489 208L537 211 518 304 556 307 549 342 464 335Z
+M565 213L653 223 646 256 604 251 600 268 638 272 632 299 594 295 590 312 632 316 625 352 542 342Z"/>
+</g>
+</defs>
+<g transform="translate(-4,1) skewX(-3)" stroke-linejoin="round">
+<use href="#type" stroke="#fffcef" stroke-width="33" transform="translate(0,9)"/>
+<use href="#type" stroke="#fffcef" stroke-width="31"/>
+<use href="#type" stroke="#0b1022" stroke-width="23" transform="translate(0,11)"/>
+<use href="#type" stroke="#0b1022" stroke-width="22"/>
+<path fill="#0b1022" d="M104 135H570V310H88ZM520 69H590V180H520Z"/><use href="#type" fill="#e92c29" stroke="#0b1022" stroke-width="7" transform="translate(1,9)"/>
+<use href="#hato" stroke="#0b1022" stroke-width="5" fill="url(#cream)"/>
+<use href="#royale" stroke="#0b1022" stroke-width="5" fill="url(#gold)"/>
+<use href="#type" fill="url(#dots)" opacity=".14"/>
+<path d="M83 86L101 45 135 41 105 49ZM69 244L73 221 112 217 79 226ZM294 39L341 34 298 44 282 80Z" fill="white"/>
+<g transform="translate(32,20) rotate(-18 50 50)" stroke="#0b1022" stroke-width="6">
+<path fill="#111729" stroke="#fffcef" stroke-width="13" d="M8 1H97L88 59H13Z"/>
+<path fill="#161d32" d="M8 1H97L88 59H13Z"/><path fill="#39455e" stroke="none" d="M20 7H36L38 53H26Z"/><path d="M13 37Q52 42 90 37L88 57H14Z" fill="#fa2636"/>
+<ellipse cx="51" cy="61" rx="64" ry="7" fill="#31374e"/>
+</g>
+<path d="M112 329L536 329L519 387L95 387Z" fill="#0b1022" stroke="#0b1022" stroke-width="10"/>
+<path d="M113 327L535 327L518 379L96 379Z" fill="#ee2735" stroke="#0b1022" stroke-width="5"/>
+<path d="M137 338L146 352 135 365 126 352ZM495 338L504 352 493 365 484 352Z" fill="#ffe242"/>
+<text x="317" y="366" text-anchor="middle" font-family="JP,sans-serif" font-weight="900" letter-spacing="6" font-size="34" fill="#fff9dc">ハト・ロワイヤル</text>
+</g>
+<use href="#star" x="584" y="2" width="57" height="67"/>
+<use href="#star" x="8" y="152" width="60" height="75"/>
+<use href="#star" x="641" y="186" width="22" height="28"/>
+</svg></h1>
+<div class="menu-buttons">
+<button id="start" class="btn main"><span>バトル開始</span><svg><use href="#arrows"/></svg></button>
+<button id="guide" class="btn small"><svg><use href="#book"/></svg><span>遊び方</span></button>
+</div>
+</div>
+</section>
+<div id="hud" hidden>
+<div id="scorebox"><svg><use href="#bird"/></svg><b id="count">0</b><i>羽</i></div>
+<div id="clock">1:30</div><div id="board"></div>
+<div class="skills" id="skills"></div>
+<div id="touch"><div id="stick"><div></div></div><button data-action="jump" class="jump">跳</button><button data-action="dash" class="dash">疾</button><button data-action="fire" class="fire">♠</button></div>
+<div id="banner"></div><div id="toast"></div>
+</div>
+<div class="tools">
+<button id="audio" aria-label="音を消す" title="サウンド"><svg><use href="#sound"/></svg></button>
+<button id="screen" aria-label="全画面表示" title="全画面"><svg><use href="#full"/></svg></button>
+<button id="pauseBtn" aria-label="一時停止" title="一時停止" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<section class="overlay" id="dialog" hidden role="dialog" aria-modal="true" aria-label="メニュー"><div class="sheet">
+<div id="help" hidden>
+<h2>遊び方</h2>
+<p><strong>90秒</strong>で一番多くのハトを集めよう！<br>ハトに近づくと捕獲。カードに当たると<strong>1羽</strong>落とす。<br>相手が落としたハトは横取りできるぞ！</p>
+<div class="keys desktop">
+<span><kbd>W A S D</kbd> 移動</span><span><kbd>マウス</kbd> 視点移動</span>
+<span><kbd>左クリック</kbd> 連射</span><span><kbd>右クリック / E</kbd> 扇状に7枚</span>
+<span><kbd>Space</kbd> 2段ジャンプ</span><span><kbd>Shift</kbd> ダッシュ</span>
+<span><kbd>Q</kbd> 追尾カード</span><span><kbd>F</kbd> 全方位バースト</span>
+<span><kbd>Esc / P</kbd> 一時停止・設定</span><span><kbd>M</kbd> 消音切替</span>
+</div>
+<div class="keys mobile">
+<span>左スティックで移動</span><span>右側をスワイプで照準</span>
+<span>♠ 長押しで連射</span><span>跳 2段ジャンプ</span>
+<span>疾 ダッシュ</span><span>下の技をタップで発動</span>
+</div>
+<p class="tip">金色のジャンプ台で空へ。ハトの捕獲やカードの命中で必殺技がたまるぞ！</p>
+<button class="btn main" id="closeHelp"><span>もどる</span></button>
+</div>
+<div id="paused" hidden>
+<h2>一時停止</h2>
+<label>視点感度 <input id="sens" type="range" min="30" max="200" value="100"><output>100%</output></label>
+<label>BGM <input type="checkbox" id="bgm" checked></label>
+<button class="btn main" id="resume"><span>バトル再開</span></button>
+<button class="btn small" id="guidePause"><span>遊び方</span></button>
+<button class="link homeBtn">タイトルへ戻る</button>
+</div>
+<div id="end" hidden>
+<h2 id="verdict">RESULT</h2><div id="results"></div>
+<p id="stats"></p>
+<button class="btn main" id="again"><span>もう一度</span><svg><use href="#arrows"/></svg></button>
+<button class="link homeBtn">タイトルへ戻る</button>
+</div>
+<div id="errorPanel" hidden><h2>起動できません</h2><p id="error"></p><button class="link homeBtn">タイトルへ戻る</button></div>
+</div></section>
+</main>
+<script src="assets/three.min.js"></script><script src="arena.js"></script><script src="actors.js"></script><script src="audio.js"></script><script src="game.js"></script>
+</body>
+</html>
